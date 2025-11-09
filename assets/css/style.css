@@ -1,0 +1,100 @@
+@property --gradient-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+:root {
+  --primary: #0062ff;
+  --secondary: #ff2e63;
+  --dark: #0a0a1a;
+  --light: #f8f9fa;
+  --glass: rgba(255, 255, 255, 0.1);
+  --noise: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="4" stitchTiles="stitch"/></filter><rect width="100" height="100" filter="url(%23n)" opacity="0.15"/></svg>');
+}
+
+* { box-sizing: border-box; }
+
+html, body { height: 100%; margin: 0; font-family: 'Inter', sans-serif; }
+
+body {
+  background: var(--dark);
+  color: var(--light);
+  overflow-x: hidden;
+}
+
+/* Gradient Mesh Background */
+.mesh-bg {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at 20% 80%, #0062ff33, transparent 40%),
+              radial-gradient(circle at 80% 20%, #ff2e6333, transparent 40%),
+              radial-gradient(circle at 50% 50%, #00d9ff33, transparent 40%);
+  animation: rotate 30s linear infinite;
+  z-index: -2;
+}
+@keyframes rotate { to { --gradient-angle: 360deg; } }
+
+/* Glass Navbar */
+.glass-nav {
+  backdrop-filter: blur(12px);
+  background: var(--glass);
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  transition: all .3s ease;
+}
+.glass-nav.scrolled { background: rgba(10,10,26,.8); }
+
+/* 3D Hero Cards */
+.hero-card {
+  perspective: 1000px;
+  transition: transform .4s ease;
+}
+.hero-card-inner {
+  transform-style: preserve-3d;
+  transition: transform .6s cubic-bezier(.2,.8,.4,1);
+}
+.hero-card:hover .hero-card-inner,
+.hero-card.tilt .hero-card-inner {
+  transform: rotateY(var(--rx)) rotateX(var(--ry));
+}
+
+/* Magnetic Button */
+.magnetic {
+  position: relative;
+  overflow: hidden;
+}
+.magnetic::before {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  background: radial-gradient(circle, rgba(255,255,255,.2) 0%, transparent 70%);
+  transform: translate(var(--mx), var(--my)) scale(0);
+  transition: transform .4s ease;
+}
+.magnetic:hover::before { transform: translate(var(--mx), var(--my)) scale(1); }
+
+/* Scroll Reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all .8s ease;
+}
+.reveal.active { opacity: 1; transform: none; }
+
+/* SVG Stroke Animation */
+.stroke-icon {
+  stroke-dasharray: 300;
+  stroke-dashoffset: 300;
+  transition: stroke-dashoffset .6s ease;
+}
+.stroke-icon.active { stroke-dashoffset: 0; }
+
+/* Confetti Canvas */
+#confetti { position: fixed; inset: 0; pointer-events: none; z-index: 9999; }
+
+/* Dark-mode */
+[data-theme="light"] {
+  --dark: #f8f9fa;
+  --light: #212529;
+  --glass: rgba(0,0,0,.05);
+}
